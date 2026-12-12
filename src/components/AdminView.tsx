@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import AddResourceForm from './AddResourceForm';
+import AdminLock from './AdminLock';
 import {
   getStoredResources,
   updateStoredResource,
@@ -20,7 +21,8 @@ type AdminSubView =
   | 'reorder'
   | 'edit_links'
   | 'edit_whatsapp'
-  | 'edit_email';
+  | 'edit_email'
+  | 'seguranca';
 
 export default function AdminView({ onBack }: { onBack: () => void }) {
   const [activeSubView, setActiveSubView] = useState<AdminSubView>(null);
@@ -86,6 +88,21 @@ export default function AdminView({ onBack }: { onBack: () => void }) {
           setActiveSubView(null);
         }}
         onSuccess={handleResourceSaved}
+      />
+    );
+  }
+
+  // TELA: SEGURANÇA (alterar senha do ADM)
+  if (activeSubView === 'seguranca') {
+    return (
+      <AdminLock
+        mode="change"
+        onBack={() => setActiveSubView(null)}
+        onUnlock={() => {
+          setActiveSubView(null);
+          setSuccessMessage('Senha do ADM alterada com sucesso!');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
     );
   }
@@ -1070,6 +1087,33 @@ export default function AdminView({ onBack }: { onBack: () => void }) {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Segurança */}
+        <div className="space-y-3 pt-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-2">
+            Segurança
+          </h2>
+          <button
+            type="button"
+            onClick={() => {
+              setSuccessMessage(null);
+              setActiveSubView('seguranca');
+            }}
+            className="w-full text-left border border-slate-200 rounded-lg p-3.5 bg-white hover:border-black hover:shadow-xs transition-all flex items-start justify-between cursor-pointer group"
+          >
+            <div>
+              <h3 className="text-sm font-bold text-black uppercase tracking-tight group-hover:text-red-600 transition-colors">
+                Alterar senha do ADM
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                A senha protege o ADM apenas neste celular
+              </p>
+            </div>
+            <span className="text-base text-slate-400 group-hover:text-black group-hover:translate-x-0.5 transition-all">
+              →
+            </span>
+          </button>
         </div>
 
         <div className="pt-4 pb-6">

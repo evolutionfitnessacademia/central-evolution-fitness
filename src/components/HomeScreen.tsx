@@ -4,6 +4,7 @@ import FeatureView from './FeatureView';
 import ProfileView from './ProfileView';
 import SettingsView from './SettingsView';
 import AdminView from './AdminView';
+import AdminLock, { isAdminUnlocked } from './AdminLock';
 import { getStoredResources } from '../services/resourceStorage';
 import { Resource } from '../types/resource';
 
@@ -16,6 +17,7 @@ export default function HomeScreen() {
     outrosResources?: Resource[];
   } | null>(null);
   const [activeMenuView, setActiveMenuView] = useState<'perfil' | 'configuracoes' | 'adm' | null>(null);
+  const [admUnlocked, setAdmUnlocked] = useState<boolean>(() => isAdminUnlocked());
 
   useEffect(() => {
     const handleUpdate = () => {
@@ -35,6 +37,15 @@ export default function HomeScreen() {
   }
 
   if (activeMenuView === 'adm') {
+    if (!admUnlocked) {
+      return (
+        <AdminLock
+          mode="gate"
+          onBack={() => setActiveMenuView(null)}
+          onUnlock={() => setAdmUnlocked(true)}
+        />
+      );
+    }
     return <AdminView onBack={() => setActiveMenuView(null)} />;
   }
 

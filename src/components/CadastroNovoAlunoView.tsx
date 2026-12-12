@@ -135,6 +135,7 @@ export default function CadastroNovoAlunoView({ onBack, isPublic = false }: Cada
   };
 
   const alunoIdade = calcularIdade(nascimento);
+  const idadeResponsavel = calcularIdade(nascimentoResponsavel);
   const isMenorDeIdade = alunoIdade !== null && alunoIdade < 18;
 
   // Carregar progresso salvo da sessão
@@ -1707,7 +1708,8 @@ lines.push(`Idade do Responsável: ${idadeResp !== null ? `${idadeResp} anos` : 
               </p>
               {isMenorDeIdade && (
                 <p className="text-amber-800 font-semibold bg-amber-50 p-2 rounded mt-1">
-                  Responsável: {nomeResponsavel} ({parentescoResponsavel}) — {idadeResponsavel} anos — Cel:{' '}
+                  Responsável: {nomeResponsavel} ({parentescoResponsavel})
+                  {idadeResponsavel !== null ? ` — ${idadeResponsavel} anos` : ''} — Cel:{' '}
                   {celularResponsavel}
                 </p>
               )}
