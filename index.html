@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      // Aplica o tema antes da primeira pintura para não piscar.
+      // Padrão: automático (segue o celular). Ver src/services/theme.ts.
+      (function () {
+        try {
+          var pref = localStorage.getItem('evolution_fitness_theme_v1');
+          var dark =
+            pref === 'escuro' ||
+            (pref !== 'claro' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <title>EVOLUTION FITNESS — CENTRAL DE ATENDIMENTO</title>
     <meta name="description" content="Aplicativo central de atendimento da Evolution Fitness." />
 

@@ -127,7 +127,7 @@ export default function AdminLock({ mode, onUnlock, onBack }: AdminLockProps) {
   };
 
   const inputClass =
-    'w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all outline-none bg-white text-slate-900 placeholder:text-slate-400 [color-scheme:light]';
+    'w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all outline-none bg-white text-slate-900 placeholder:text-slate-400';
 
   return (
     <div className="min-h-screen bg-white">

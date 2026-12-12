@@ -673,7 +673,7 @@ lines.push(`Idade do Responsável: ${idadeResp !== null ? `${idadeResp} anos` : 
         <div className="max-w-xl mx-auto flex items-center justify-between relative">
           <div className="absolute top-4 left-8 right-8 h-0.5 bg-slate-200 -z-0" />
           <div
-            className="absolute top-4 left-8 h-0.5 bg-black transition-all duration-300 -z-0"
+            className="absolute top-4 left-8 h-0.5 bg-black dark:bg-[#e2e8f0] transition-all duration-300 -z-0"
             style={{
               width: `${
                 currentStep >= 4 ? 100 : Math.max(0, ((Math.min(currentStep, 3) - 1) / 2) * 100)

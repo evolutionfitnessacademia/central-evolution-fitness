@@ -1,1 +1,92 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  color: #f4f4f7;
+
+  --color-slate-50: #17171d;
+  --color-slate-100: #1f1f27;
+  --color-slate-200: #2a2a34;
+  --color-slate-300: #3a3a46;
+  --color-slate-400: #8e8e9a;
+  --color-slate-500: #a3a3ae;
+  --color-slate-600: #bcbcc6;
+  --color-slate-700: #d6d6de;
+  --color-slate-800: #e8e8ee;
+  --color-slate-900: #f4f4f7;
+  --color-slate-950: #fafafa;
+
+  --color-red-50: #2b0d10;
+  --color-red-100: #3f1115;
+  --color-red-200: #7f1d1d;
+  --color-red-800: #fca5a5;
+  --color-red-950: #fecaca;
+  --color-green-50: #052e16;
+  --color-green-100: #14532d;
+  --color-green-200: #166534;
+  --color-green-800: #86efac;
+  --color-green-900: #bbf7d0;
+  --color-green-950: #dcfce7;
+  --color-amber-50: #2a1a05;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-amber-950: #fef3c7;
+}
+
+.dark .bg-white,
+.dark .focus\:bg-white:focus {
+  background-color: #101014;
+}
+
+.dark .text-black {
+  color: #f8fafc;
+}
+
+.dark .border-black {
+  border-color: #3f3f4a;
+}
+
+.dark .ring-black {
+  --tw-ring-color: #a1a1aa;
+}
+
+.dark .text-slate-300,
+.dark .hover\:text-slate-300:hover {
+  color: #cbd5e1;
+}
+
+.dark .hover\:bg-slate-800:hover {
+  background-color: #26262e;
+}
+
+.dark .hover\:bg-slate-400:hover {
+  background-color: #454552;
+}
+
+.dark .text-green-700 {
+  color: #4ade80;
+}
+
+.dark button.bg-black {
+  box-shadow: inset 0 0 0 1px #33333d;
+}
+
+.dark header.bg-black {
+  border-bottom: 1px solid #26262f;
+}
+
+.dark .bg-black .border-white {
+  background-color: #ffffff;
+}
+
+.dark header .bg-white {
+  background-color: #ffffff;
+}
